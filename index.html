@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Strata</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="frame">
+    <canvas id="stage"></canvas>
+  </div>
+
+  <svg id="ring" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+    <circle class="ring-base" cx="60" cy="60" r="12"></circle>
+    <circle class="ring-fill" cx="60" cy="60" r="12"></circle>
+  </svg>
+
+  <nav id="layers" aria-label="Layers"></nav>
+
+  <div id="coach" hidden>
+    <div class="coach-bar">
+      <span id="coach-step">Guide 1/4</span>
+      <button id="coach-skip">Skip</button>
+    </div>
+    <p id="coach-text"></p>
+    <button id="coach-done" hidden>Got it</button>
+  </div>
+
+  <div id="toolbar" role="toolbar" aria-label="Tools">
+    <div class="group">
+      <span class="group-name">Pour</span>
+      <div class="group-items">
+        <button data-tool="0" title="Pour pluck (1)">
+          <span class="swatch"></span>
+          <span class="label">Pluck</span>
+        </button>
+        <button data-tool="1" title="Pour bell (2)">
+          <span class="swatch"></span>
+          <span class="label">Bell</span>
+        </button>
+        <button data-tool="2" title="Pour pad (3)">
+          <span class="swatch"></span>
+          <span class="label">Pad</span>
+        </button>
+        <button data-tool="3" title="Pour marimba (4)">
+          <span class="swatch"></span>
+          <span class="label">Marimba</span>
+        </button>
+        <button data-tool="4" title="Pour kick (5)">
+          <span class="swatch"></span>
+          <span class="label">Kick</span>
+        </button>
+      </div>
+    </div>
+    <div class="group">
+      <span class="group-name">Reshape</span>
+      <div class="group-items">
+        <button data-tool="5" data-icon="melt" title="Melt stone back into liquid (F)">
+          <span class="label">Melt</span>
+        </button>
+        <button data-tool="6" data-icon="erase" title="Erase (E)">
+          <span class="label">Erase</span>
+        </button>
+      </div>
+    </div>
+    <div class="group end">
+      <span class="group-name">Song</span>
+      <div class="group-items">
+        <button data-action="play" data-icon="pause" title="Pause or play the layer loops (Space)">
+          <span class="label">Pause</span>
+        </button>
+        <button data-action="record" data-icon="record" title="Record 30 seconds of audio to a file">
+          <span class="label">Record</span>
+        </button>
+        <button data-action="save" data-icon="save" title="Save the picture as a PNG">
+          <span class="label">Save PNG</span>
+        </button>
+        <button data-action="clear" data-icon="clear" title="Clear everything">
+          <span class="label">Clear</span>
+        </button>
+      </div>
+    </div>
+    <div class="group">
+      <span class="group-name">Help</span>
+      <div class="group-items">
+        <button data-action="guide" data-icon="guide" title="How it works">
+          <span class="label">Guide</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay">
+    <div class="intro">
+      <h1 class="sr-only">Strata</h1>
+      <canvas id="title" aria-hidden="true"></canvas>
+      <div class="below">
+        <div class="words">
+          <p class="kind">Falling-sand music toy</p>
+          <p class="tagline">Move to make sound.<br>Be still to keep it.</p>
+        </div>
+        <div class="start">
+          <button id="begin">Begin</button>
+        </div>
+      </div>
+    </div>
+    <canvas id="ground" aria-hidden="true"></canvas>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.7.77/build/Tone.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
