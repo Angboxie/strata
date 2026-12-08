@@ -52,6 +52,7 @@ export class Sim {
     this.frame = 0;
     this.wave = null;
     this.setDone = 0;
+    this.erased = 0;
     this.seed = 1;
     this.bands = new Float32Array(256);
     for (let i = 0; i < 256; i++) this.bands[i] = Math.random();
@@ -129,6 +130,7 @@ export class Sim {
         const t = type[i];
         if (tool === TOOL_ERASE) {
           if (t !== EMPTY) {
+            this.erased++;
             type[i] = EMPTY;
             this.layer[i] = 0;
           }

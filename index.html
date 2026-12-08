@@ -17,6 +17,8 @@
     <circle class="ring-fill" cx="60" cy="60" r="12"></circle>
   </svg>
 
+  <div id="tag"></div>
+
   <nav id="layers" aria-label="Layers"></nav>
 
   <div id="coach" hidden>
@@ -32,23 +34,23 @@
     <div class="group">
       <span class="group-name">Pour</span>
       <div class="group-items">
-        <button data-tool="0" title="Pour pluck (1)">
+        <button data-tool="0" title="Pluck: drag in the box to pour it (1)">
           <span class="swatch"></span>
           <span class="label">Pluck</span>
         </button>
-        <button data-tool="1" title="Pour bell (2)">
+        <button data-tool="1" title="Bell: drag in the box to pour it (2)">
           <span class="swatch"></span>
           <span class="label">Bell</span>
         </button>
-        <button data-tool="2" title="Pour pad (3)">
+        <button data-tool="2" title="Pad: drag in the box to pour it (3)">
           <span class="swatch"></span>
           <span class="label">Pad</span>
         </button>
-        <button data-tool="3" title="Pour marimba (4)">
+        <button data-tool="3" title="Marimba: drag in the box to pour it (4)">
           <span class="swatch"></span>
           <span class="label">Marimba</span>
         </button>
-        <button data-tool="4" title="Pour kick (5)">
+        <button data-tool="4" title="Kick: drag in the box to pour it (5)">
           <span class="swatch"></span>
           <span class="label">Kick</span>
         </button>
@@ -57,18 +59,19 @@
     <div class="group">
       <span class="group-name">Reshape</span>
       <div class="group-items">
-        <button data-tool="5" data-icon="melt" title="Melt stone back into liquid (F)">
+        <button data-tool="5" data-icon="melt" title="Melt: drag over stone to turn it back into liquid. That layer stops looping until it sets again (F)">
           <span class="label">Melt</span>
         </button>
-        <button data-tool="6" data-icon="erase" title="Erase (E)">
+        <button data-tool="6" data-icon="erase" title="Erase: drag over sand or stone to delete it (E)">
           <span class="label">Erase</span>
         </button>
       </div>
     </div>
-    <div class="group end">
+    <p id="tip"></p>
+    <div class="group">
       <span class="group-name">Song</span>
       <div class="group-items">
-        <button data-action="play" data-icon="pause" title="Pause or play the layer loops (Space)">
+        <button data-action="play" data-icon="pause" title="Pause or play the loops (Space)">
           <span class="label">Pause</span>
         </button>
         <button data-action="record" data-icon="record" title="Record 30 seconds of audio to a file">
@@ -77,7 +80,7 @@
         <button data-action="save" data-icon="save" title="Save the picture as a PNG">
           <span class="label">Save PNG</span>
         </button>
-        <button data-action="clear" data-icon="clear" title="Clear everything">
+        <button data-action="clear" data-icon="clear" title="Clear: delete everything">
           <span class="label">Clear</span>
         </button>
       </div>
@@ -85,7 +88,7 @@
     <div class="group">
       <span class="group-name">Help</span>
       <div class="group-items">
-        <button data-action="guide" data-icon="guide" title="How it works">
+        <button data-action="guide" data-icon="guide" title="Restart the guide">
           <span class="label">Guide</span>
         </button>
       </div>

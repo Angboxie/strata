@@ -23,7 +23,9 @@ const COACH = [
   'Drag inside the black box.',
   'Let go and keep still until the ring around your cursor fills.',
   'It set into stone and keeps looping. Pour again on top.',
-  'Melt turns stone back into liquid. Erase removes it. The blocks on the right are your layers: hover to hear one alone, click to mute it.'
+  'Click MELT and drag over the stone. It turns back into liquid and stops looping until it sets again.',
+  'Click ERASE and drag over anything to delete it.',
+  'The blocks on the right are your layers. Hover to hear one alone, click to mute it.'
 ];
 
 const PX = 4;
@@ -217,6 +219,9 @@ export class UI {
     this.playBtn = this.toolbar.querySelector('[data-action="play"]');
     this.recBtn = this.toolbar.querySelector('[data-action="record"]');
     this.beginBtn = document.getElementById('begin');
+    this.tagEl = document.getElementById('tag');
+    this.tipEl = document.getElementById('tip');
+    this.tool = 0;
     this.bars = new Map();
     this.ringR = 0;
     this.begun = false;
@@ -228,6 +233,9 @@ export class UI {
 
     document.getElementById('coach-skip').addEventListener('click', () => handlers.onCoachEnd());
     document.getElementById('coach-done').addEventListener('click', () => handlers.onCoachEnd());
+
+    this.toolbar.addEventListener('mouseover', e => this.showTip(e.target.closest('button')));
+    this.toolbar.addEventListener('mouseleave', () => this.showTip(null));
 
     this.toolbar.addEventListener('click', e => {
       const btn = e.target.closest('button');
@@ -262,7 +270,15 @@ export class UI {
       btn.classList.toggle('active', Number(btn.dataset.tool) === tool);
     }
     this.ringEl.style.color = TOOL_COLORS[tool];
+    this.tool = tool;
+    this.tagEl.textContent = tool === TOOL_FIRE ? 'Melt' : 'Erase';
+    this.showTip(null);
     this.ringBase.style.strokeDasharray = tool >= TOOL_FIRE ? '2 3' : '';
+  }
+
+  showTip(btn) {
+    const source = btn || this.toolbar.querySelector(`[data-tool="${this.tool}"]`);
+    this.tipEl.textContent = source.title.replace(/ \([^)]*\)$/, '') + '.';
   }
 
   setPlaying(playing) {
@@ -280,7 +296,9 @@ export class UI {
     const coach = document.getElementById('coach');
     const last = COACH.length - 1;
     coach.hidden = step === null;
-    this.toolbar.querySelector('.group').classList.toggle('point', step === 0);
+    const groups = this.toolbar.querySelectorAll('.group');
+    groups[0].classList.toggle('point', step === 0);
+    groups[1].classList.toggle('point', step === 4 || step === 5);
     this.layersEl.classList.toggle('point', step === last);
     if (step === null) return;
     document.getElementById('coach-step').textContent = step < last ? `Guide ${step + 1}/${last}` : 'Guide';
@@ -323,7 +341,9 @@ export class UI {
 
   ring(x, y, r, progress, visible) {
     this.ringEl.classList.toggle('visible', visible);
+    this.tagEl.classList.toggle('visible', visible && this.tool >= TOOL_FIRE);
     if (!visible) return;
+    this.tagEl.style.transform = `translate(${x + r + 8}px, ${y - 9}px)`;
     this.ringEl.style.transform = `translate(${x - RING_HALF}px, ${y - RING_HALF}px)`;
     if (r !== this.ringR) {
       this.ringR = r;

@@ -27,6 +27,7 @@ const state = {
   progress: 0,
   guide: -1,
   guideSets: 0,
+  guideErased: 0,
   rec: null,
   recStart: 0
 };
@@ -63,6 +64,7 @@ function setTool(tool) {
 function setGuide(step) {
   state.guide = step;
   state.guideSets = layers.sets;
+  state.guideErased = sim.erased;
   ui.setCoach(step < 0 ? null : step);
 }
 
@@ -196,6 +198,8 @@ function tick(now) {
 
   if (state.guide === 1 && sim.liquid > 120) setGuide(2);
   else if ((state.guide === 2 || state.guide === 3) && layers.sets > state.guideSets) setGuide(state.guide + 1);
+  else if (state.guide === 4 && layers.list.some(L => L.molten)) setGuide(5);
+  else if (state.guide === 5 && sim.erased > state.guideErased) setGuide(6);
 
   state.progress = 0;
   if (state.started && !sim.wave && sim.liquid > 0 && !state.down) {
